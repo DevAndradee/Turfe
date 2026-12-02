@@ -1,0 +1,15 @@
+{
+  "name": "turfe-amigo",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild garage.jsx --bundle --minify --legal-comments=inline --outfile=turfe-ui.js"
+  },
+  "dependencies": {
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

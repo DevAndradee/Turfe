@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Customize seus cavalos e dispute o Grande Prêmio no Turfe Amigo.">
+<title>Escolha seu cavalo | Turfe Amigo</title>
+<link rel="stylesheet" href="turfe.css">
+<link rel="stylesheet" href="hats.css">
+<link rel="stylesheet" href="titulo.css">
+</head>
+<body data-screen="garage">
+<div class="game-transition" aria-hidden="true"><span class="transition-mark">♞</span></div>
+<svg class="image-filters" aria-hidden="true" width="0" height="0">
+  <filter id="skin-alpha" color-interpolation-filters="sRGB">
+    <feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0 0 .03 .6 .98 1"/></feComponentTransfer>
+  </filter>
+</svg>
+<main class="shell">
+  <form class="stable" id="setup">
+    <div class="garage-banner"><div><h1 id="garageHeading">Escolha seu cavalo</h1><p>Escolha a pelagem e o nome da sua montaria na raia 1. Depois prepare os adversários.</p></div></div>
+    <div class="stable-head"><h2>Equipe de corrida</h2>
+      <div class="settings"><label>Cavalos <select id="count"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Voltas <input id="laps" type="number" inputmode="numeric" min="1" step="1" value="3" required></label></div>
+    </div>
+    <output class="record" id="stableRecord" hidden></output>
+    <div class="horses" id="horses"></div>
+    <div class="actions stable-actions"><a class="secondary" data-scene-link href="turfe.html">Voltar ao início</a><button class="start" id="start">Iniciar corrida <span aria-hidden="true">⚑</span></button></div>
+  </form>
+</main>
+<dialog class="podium panel" id="podium" aria-labelledby="podiumTitle">
+  <div class="eyebrow">RESULTADO OFICIAL</div><h2 id="podiumTitle">Pódio da corrida</h2><ol id="medals"></ol>
+  <p class="record" id="podiumRecord" hidden></p>
+  <div class="actions"><button class="start" id="again" type="button">Nova corrida</button><form method="dialog"><button class="secondary">Fechar</button></form></div>
+</dialog>
+<script src="turfe-ui.js" defer></script>
+<script src="turfe-data.js" defer></script>
+<script src="turfe-intro.js" defer></script>
+<script src="estabulo.js" defer></script>
+</body>
+</html>
+

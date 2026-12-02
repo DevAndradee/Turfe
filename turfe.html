@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Monte sua equipe e corra no Hipódromo do Vale.">
+<title>Turfe Amigo | Grande Prêmio do Vale</title>
+<link rel="stylesheet" href="turfe.css">
+<link rel="stylesheet" href="titulo.css">
+<link rel="preload" href="festival-vale.png" as="image">
+</head>
+<body data-screen="home">
+<div class="game-transition" aria-hidden="true"><span class="transition-mark">♞</span></div>
+<main class="title-screen" aria-labelledby="title">
+  <div class="title-atmosphere" aria-hidden="true"></div>
+  <div class="title-content">
+    <p class="title-kicker">Grande Prêmio do Vale</p>
+    <h1 class="title-logo" id="title"><span class="title-logo-main">Turfe</span> <span class="title-logo-sub">Amigo</span></h1>
+    <p class="title-summary">Prepare sua montaria e guarde a arrancada para a reta final.</p>
+    <div class="title-actions">
+      <a class="title-play" data-enter-game href="cavalos.html"><span class="play-icon" aria-hidden="true">▶</span> Jogar</a>
+      <button class="title-sound" id="titleSound" type="button" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♫</span><span id="titleSoundLabel">Ligar música</span></button>
+    </div>
+  </div>
+</main>
+<script>
+  if (location.hash === "#estabulo") location.replace("cavalos.html");
+</script>
+<script src="turfe-audio.js" defer></script>
+<script src="turfe-intro.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dispute o Grande Prêmio no Hipódromo do Vale.">
+<title>Pista do Vale | Turfe Amigo</title>
+<link rel="stylesheet" href="turfe.css">
+<link rel="stylesheet" href="titulo.css">
+<link rel="stylesheet" href="arena.css">
+<link rel="preload" href="cavalos-pixel.png" as="image">
+<link rel="preload" href="pista-vale.png" as="image">
+</head>
+<body data-screen="countdown">
+<div class="game-transition" aria-hidden="true"><span class="transition-mark">♞</span></div>
+<svg class="image-filters" aria-hidden="true" width="0" height="0">
+  <filter id="skin-alpha" color-interpolation-filters="sRGB">
+    <feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0 0 .03 .6 .98 1"/></feComponentTransfer>
+  </filter>
+</svg>
+<main class="shell arena-shell">
+  <section class="race-screen arena" aria-label="Grande Prêmio">
+    <h1 id="raceHeading" tabindex="-1" class="arena-sr">Grande Prêmio do Vale</h1>
+    <span id="state" role="status" class="arena-sr">Pré-corrida</span>
+    <span id="powerLive" role="status" class="arena-sr"></span>
+    <div class="arena-layout">
+      <div class="stage arena-stage">
+      <canvas id="track" width="940" height="435" aria-label="Cavalos galopando na pista"></canvas>
+      <div class="arena-top">
+        <div class="timing-board">
+          <div class="lap-display">
+            <span class="skin-thumbnail timing-horse" id="lapHorseArt" aria-hidden="true"></span>
+            <div class="lap-content">
+              <div class="lap-readout">
+                <strong id="lap" role="status">Volta 1 de 3</strong>
+                <span class="last-lap" id="lapBadge" hidden>Última volta</span>
+              </div>
+              <span id="lapHorse" class="lap-horse"></span>
+            </div>
+          </div>
+          <div class="race-clock"><strong id="clock" aria-label="Tempo de corrida">00:00.000</strong></div>
+        </div>
+        <div class="arena-options">
+          <a class="arena-button arena-back" data-scene-link href="cavalos.html">Voltar</a>
+          <button class="arena-button" id="pause" type="button" aria-label="Pausar" title="Pausar" hidden>Ⅱ</button>
+          <button class="arena-button" id="openMenu" type="button" aria-label="Opções e classificação" title="Opções e classificação">⚙</button>
+        </div>
+      </div>
+      <div class="race-popups">
+        <div class="lap-pass" id="lapPass" role="status" hidden></div>
+        <div class="boost-flash" id="powerFlash" aria-hidden="true" hidden></div>
+        <div class="power-status" id="powerStatus" role="status" hidden></div>
+      </div>
+      <div class="cue" id="cue" aria-hidden="true" hidden></div>
+      <select id="target" class="arena-target-state" aria-hidden="true" tabindex="-1"></select>
+      <div class="boost-choice" id="boostChoice" role="dialog" aria-modal="true" aria-labelledby="boostChoiceTitle" hidden>
+        <div class="boost-choice-card">
+          <span class="boost-choice-kicker">BÔNUS SURPRESA</span>
+          <h2 id="boostChoiceTitle">Boost encontrado!</h2>
+          <p>O tempo parou. Escolha o cavalo que vai receber a arrancada.</p>
+          <div class="boost-choices" id="boostChoices"></div>
+          <small>Selecione uma raia para continuar a corrida.</small>
+        </div>
+      </div>
+      </div>
+      <aside class="arena-leaderboard rank panel" aria-labelledby="rankTitle">
+        <div class="rank-head"><h2 id="rankTitle">Classificação</h2><small id="rankMode">RAIAS</small></div>
+        <p id="trackNote">Aguardando a largada</p>
+        <ol id="ranks"></ol>
+        <canvas id="map" width="240" height="78" role="img" aria-label="Posição dos cavalos na volta atual"></canvas>
+      </aside>
+    </div>
+  </section>
+</main>
+<dialog id="arenaMenu" class="arena-menu panel" aria-labelledby="arenaMenuTitle">
+  <div class="arena-menu-head">
+    <h2 id="arenaMenuTitle">Opções da corrida</h2>
+    <form method="dialog"><button type="submit" class="secondary">Voltar à pista</button></form>
+  </div>
+  <div class="arena-menu-view">
+    <label class="camera">Câmera <select id="camera"><option value="close">De perto</option><option value="leader">Visão geral</option><option value="player">Minha raia</option></select></label>
+    <button class="secondary" id="fullscreen" type="button" aria-pressed="false" hidden>Tela cheia</button>
+  </div>
+  <section class="audio-console" aria-label="Áudio do jogo">
+    <button id="sound" type="button" class="secondary audio-toggle" aria-pressed="false"><span aria-hidden="true">♫</span><span id="soundLabel">Ligar som</span></button>
+    <label class="audio-track">Música
+      <select id="musicTrack"><option value="vale">Passeio no Vale</option><option value="galope">Galope na Feira</option><option value="off">Só efeitos</option></select>
+    </label>
+    <label class="audio-volume">Volume da música <input id="musicVolume" type="range" min="0" max="100" step="5" value="60"></label>
+    <span class="audio-error" id="soundError" role="status" hidden></span>
+  </section>
+  <div class="actions">
+    <a class="secondary" data-scene-link href="cavalos.html">Voltar ao estábulo</a>
+    <button class="start" id="results" type="button" hidden>Ver pódio</button>
+  </div>
+</dialog>
+<dialog class="podium panel" id="podium" aria-labelledby="podiumTitle">
+  <div class="eyebrow">RESULTADO OFICIAL</div><h2 id="podiumTitle">Pódio da corrida</h2><ol id="medals"></ol>
+  <p class="record" id="raceDistance"></p>
+  <p class="record" id="podiumRecord" hidden></p>
+  <div class="actions"><a class="start" data-scene-link href="cavalos.html">Nova corrida</a><form method="dialog"><button class="secondary">Fechar</button></form></div>
+</dialog>
+<script src="turfe-data.js" defer></script>
+<script src="turfe-audio.js" defer></script>
+<script src="turfe-intro.js" defer></script>
+<script src="turfe.js" defer></script>
+</body>
+</html>
